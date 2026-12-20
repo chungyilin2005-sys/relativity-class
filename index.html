@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星際效應學相對論｜給小朋友的相對論互動課：光鐘、黑洞、蟲洞、GPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親切、好奇的太空探險，像自然科老師帶著看電影
+   IDEA: 一本太空探險任務手冊，一頁一個關卡
+   PICTURE: 每頁一個會動的實驗（光鐘、彈性床單、黑洞、摺紙蟲洞）
+   COLOUR and TYPE: 深太空藍黑底、黑洞吸積盤的金橘色、冰藍輔色；Noto Sans TC 粗體標題
+   LAYOUT: 上方任務進度，中間實驗大圖，下方說明與操作，最底上一頁／下一頁 */
+:root{color-scheme:dark;--bg:#0a0f24;--panel:#141b38;--line:#2a3566;--ink:#eef2ff;--dim:#aab4dc;--gold:#ffb347;--ice:#6fd3ff;--pink:#ff6f91}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 70% -10%,#22306b 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4.4vw,38px)}
+p{margin:.5em 0}b{color:var(--gold)}.ice{color:var(--ice)}
+button,input{font:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+button.solid{background:var(--gold);color:#1a1200}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<!-- ===== NoUploadWeb：搜尋、分享與 PWA 設定 ===== -->
+<meta property="og:site_name" content="NoUploadWeb">
+<meta name="description" content="看完電影《星際效應》想知道背後的科學？用 9 個會動的互動關卡認識相對論：光速、光鐘實驗、彈性床單與重力、米勒星球的時間差、黑洞事件視界、摺紙蟲洞、GPS 衛星的相對論修正，最後挑戰小測驗。">
+<link rel="canonical" href="https://nouploadweb.com/relativity-class/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星際效應學相對論｜給小朋友的相對論互動課：光鐘、黑洞、蟲洞、GPS">
+<meta property="og:description" content="米勒星球待 1 小時，地球過 7 年？用光鐘、彈性床單、黑洞和蟲洞的互動實驗，一關一關學懂相對論。">
+<meta property="og:url" content="https://nouploadweb.com/relativity-class/">
+<meta property="og:image" content="https://nouploadweb.com/relativity-class/icon-512.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#0a0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="學相對論">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png" sizes="48x48">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "星際效應學相對論",
+   "url": "https://nouploadweb.com/relativity-class/",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "iOS, Android, Windows, macOS",
+   "inLanguage": "zh-TW",
+   "description": "米勒星球待 1 小時，地球過 7 年？用光鐘、彈性床單、黑洞和蟲洞的互動實驗，一關一關學懂相對論。",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "適合幾歲？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "國小高年級到國中最適合，大人陪孩子看完電影後一起玩也很好。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "頁面裡有電影的畫面嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "沒有。所有圖都是用程式畫出來的示意動畫，只借用電影裡的情節來講解科學。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "裡面的數字都是真的嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "光速、GPS 每天約 38 微秒的修正等是真實數據；彈性床單裡時鐘變慢的幅度有刻意誇大，方便看出差別，頁面上都有註明。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "會記錄作答嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不會。所有操作都只在你的瀏覽器裡進行，不會上傳。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有網路可以用嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。打開過一次之後，沒有網路也能使用。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  /* NoUploadWeb 說明區、廣告空位、頁尾（顏色跟著本工具的文字色） */
+  .nuwx { max-width:760px; margin:48px auto 0; padding:0 18px calc(24px + env(safe-area-inset-bottom,0px)); font-size:15px; line-height:1.75; text-align:left; color:var(--ink);background:var(--bg); }
+  .nuwx-info { padding-top:24px; border-top:1px solid rgba(127,127,127,.35); }
+  .nuwx h2 { font-size:19px; margin:0 0 10px; line-height:1.4; }
+  .nuwx h3 { font-size:16px; margin:16px 0 4px; line-height:1.4; }
+  .nuwx section { margin-bottom:28px; }
+  .nuwx ol, .nuwx ul { padding-left:1.3em; margin:0; }
+  .nuwx li { margin-bottom:6px; }
+  .nuwx p { margin:0 0 8px; }
+  .nuwx .nuwx-faq p { opacity:.8; }
+  .nuwx a { color:inherit; }
+  .nuwx-ad { margin:32px 0 0; }
+  .nuwx-ad:empty { display:none; }
+  .nuwx-foot { margin-top:32px; padding-top:20px; border-top:1px solid rgba(127,127,127,.35); font-size:14px; opacity:.9; }
+  .nuwx-foot h2 { font-size:16px; margin:0 0 6px; }
+  .nuwx-install { font:inherit; font-size:15px; min-height:40px; padding:6px 16px; border-radius:20px; border:1.5px solid currentColor; background:transparent; color:inherit; cursor:pointer; margin:4px 0 10px; }
+  .nuwx-install[hidden] { display:none; }
+  .nuwx{padding-bottom:96px}
+  .nuwx a{color:var(--gold)}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:rgba(10,15,36,.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .t{font-weight:900;font-size:15px;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--gold)}.dots i.done{background:#7a6233}
+main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 120px}
+.page{display:none;animation:in .4s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--ice);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:320px;background:#070b1c;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.fig>canvas,.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);line-height:1.1;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.think{border-left:4px solid var(--ice);padding:6px 14px;background:rgba(111,211,255,.08);border-radius:0 12px 12px 0;margin:14px 0}
+.note{font-size:14px;color:var(--dim)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:12px max(4vw,14px);background:rgba(10,15,36,.94);border-top:1px solid var(--line);z-index:5}
+.nav span{align-self:center;color:var(--dim);font-size:15px}
+</style>
+<header class="top"><span class="t">🚀 跟著星際效應學相對論</span><div class="dots" id="dots"></div></header>
+
+<main>
+<!-- 1 封面 -->
+<section class="page" data-t="出發">
+<style>.cover{min-height:380px}</style>
+<div class="grid">
+<div>
+<span class="tag">任務 0・出發前</span>
+<h1>跟著《星際效應》<br>學相對論</h1>
+<p>電影《星際效應》裡，太空人庫柏為了替人類找新家園，飛過<b>蟲洞</b>、靠近巨大的<b>黑洞</b>。最神奇的是：他在一顆星球上只待了幾個小時，回到太空船上，同伴卻已經老了 23 歲！</p>
+<p>這不是魔法，而是一百多年前<b>愛因斯坦</b>發現的<b>相對論</b>。電影找了真正的物理學家基普・索恩當顧問，所以很多畫面都有科學根據。</p>
+<div class="think">今天的任務：一頁一關，完成 9 個關卡，最後挑戰小測驗！</div>
+<button class="solid" onclick="go(1)">開始任務 →</button>
+</div>
+<div class="fig cover"><svg id="bh0" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"></svg></div>
+</div>
+</section>
+
+<!-- 2 時間一樣快嗎 -->
+<section class="page" data-t="時間">
+<div class="grid">
+<div>
+<span class="tag">任務 1・想一想</span>
+<h2>每個人的時間，都走得一樣快嗎？</h2>
+<p>你一定覺得：我的一秒鐘，跟你的一秒鐘，當然一樣長啊！以前的科學家（像牛頓）也這麼想。</p>
+<p>但愛因斯坦說：<b>不一定！</b>有兩件事會讓時間變慢：</p>
+<div class="card">🏃 <b>跑得非常非常快</b>（接近光的速度）<br>🌑 <b>待在重力很強的地方</b>（例如黑洞旁邊）</div>
+<p>平常生活中，這種差別小到感覺不出來。但到了太空，差別就會大到嚇人。</p>
+<div class="think">先猜猜看：一對雙胞胎，一個留在地球、一個坐超快太空船去旅行，回來時誰比較老？</div>
+<div class="row"><button onclick="guess(0)">留在地球的</button><button onclick="guess(1)">去旅行的</button><button onclick="guess(2)">一樣老</button></div>
+<p id="gAns" class="card" hidden></p>
+</div>
+<div class="fig"><svg viewBox="0 0 400 320">
+<defs><radialGradient id="e" cx=".4" cy=".4"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#1f5fa8"/></radialGradient></defs>
+<circle cx="110" cy="200" r="60" fill="url(#e)"/><path d="M75 180q20-15 30 5t30-10M80 225q25 10 45-5" stroke="#4fb36a" stroke-width="10" fill="none" stroke-linecap="round"/>
+<text x="110" y="295" fill="#aab4dc" font-size="16" text-anchor="middle">地球上的時鐘</text>
+<g id="clkA" transform="translate(110 90)"><circle r="34" fill="#141b38" stroke="#ffb347" stroke-width="4"/><line id="hA" y2="-26" stroke="#ffb347" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(290 200) rotate(-20)"><path d="M-50 0 L30 -16 Q60 0 30 16 Z" fill="#dfe6ff"/><path d="M-50 0 l-22 -14 v28z" fill="#ff6f91"/><circle cx="18" cy="0" r="6" fill="#6fd3ff"/></g>
+<text x="290" y="295" fill="#aab4dc" font-size="16" text-anchor="middle">超快太空船的時鐘</text>
+<g transform="translate(290 90)"><circle r="34" fill="#141b38" stroke="#6fd3ff" stroke-width="4"/><line id="hB" y2="-26" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/></g>
+</svg></div>
+</div>
+</section>
+
+<!-- 3 光速 -->
+<section class="page" data-t="光速">
+<div class="grid">
+<div>
+<span class="tag">任務 2・宇宙速限</span>
+<h2>光，是宇宙裡跑最快的東西</h2>
+<p>光一秒鐘可以跑大約 <b>30 萬公里</b>。地球一圈大約 4 萬公里，所以光一秒鐘能繞地球大約 <b>7 圈半</b>！</p>
+<p>愛因斯坦發現：<b>不管你跑多快，你量到的光速永遠一樣</b>，而且沒有任何東西能比光更快。光速就像宇宙的「最高速限」。</p>
+<div class="row"><button class="solid" id="fire">發射光（1 秒）</button><button id="fireCar">換成高鐵（1 秒）</button></div>
+<div class="card">繞了 <span class="big" id="laps">0</span> 圈<br><span class="note" id="lapNote">按按鈕看看光跑多快</span></div>
+</div>
+<div class="fig"><canvas id="cvLight"></canvas></div>
+</div>
+</section>
+
+<!-- 4 速度讓時間變慢 -->
+<section class="page" data-t="跑快">
+<div class="grid">
+<div class="fig" style="min-height:460px"><canvas id="cvClock"></canvas></div>
+<div>
+<span class="tag">任務 3・光鐘實驗</span>
+<h2>跑得越快，時間越慢</h2>
+<p>想像一個「光鐘」：一顆光點在上下兩面鏡子之間彈來彈去，彈一次算一下。</p>
+<p>太空船在飛的時候，從外面看，光點要走<b>斜斜的路線</b>，路比較長。光速又不能變快，所以每「一下」要花更久——太空船上的時間就<b>變慢</b>了！</p>
+<label for="spd">太空船速度：<b id="spdT">0%</b> 光速</label>
+<input type="range" id="spd" min="0" max="99" step="0.5" value="60">
+<div class="card">地球過 <b>1 年</b>，太空船上只過 <span class="big" id="shipT">—</span></div>
+<p class="note">速度要非常接近光速，差別才會很明顯；高鐵或飛機的差別小到只有超精密原子鐘量得到。</p>
+</div>
+</div>
+</section>
+
+<!-- 5 重力讓時間變慢 -->
+<section class="page" data-t="重力">
+<div class="grid">
+<div>
+<span class="tag">任務 4・彈性床單</span>
+<h2>重力越強，時間越慢</h2>
+<p>愛因斯坦把太空想成一張<b>有彈性的床單</b>。放上一顆保齡球，床單會凹下去；旁邊的小彈珠就會往凹洞滾——這就是<b>重力</b>。</p>
+<p>更神奇的是：凹得越深的地方，<b>時間走得越慢</b>。</p>
+<label for="mass">放上去的星球有多重：<b id="massT">地球</b></label>
+<input type="range" id="mass" min="0" max="3" step="1" value="1">
+<div class="row"><div class="card" style="flex:1">遠處時鐘 <span class="big ice" id="cFar">60</span> 下</div><div class="card" style="flex:1">凹洞旁時鐘 <span class="big" id="cNear">60</span> 下</div></div>
+<p class="note">為了讓你看得出差別，凹洞旁時鐘的變慢有誇大；真實的地球只差一點點。</p>
+</div>
+<div class="fig" style="min-height:360px"><canvas id="cvSheet"></canvas></div>
+</div>
+</section>
+
+<!-- 6 米勒星球 -->
+<section class="page" data-t="米勒">
+<div class="grid">
+<div>
+<span class="tag">任務 5・電影名場面</span>
+<h2>米勒星球：待 1 小時，地球過 7 年</h2>
+<p>電影裡的米勒星球，就在超級黑洞「巨人」（卡岡圖雅）旁邊。黑洞的重力超強，床單凹得超級深，所以星球上的時間慢到誇張：<b>在那裡 1 小時 = 地球 7 年</b>。</p>
+<p>庫柏離開地球時，女兒墨菲大約 10 歲。拉動滑桿，看看庫柏在星球上待越久，墨菲會變成幾歲。</p>
+<label for="hrs">庫柏在米勒星球待了：<b id="hrsT">0 小時</b></label>
+<input type="range" id="hrs" min="0" max="5" step="0.25" value="0">
+<div class="row"><div class="card" style="flex:1">地球過了<br><span class="big" id="yrs">0 年</span></div><div class="card" style="flex:1">墨菲現在<br><span class="big ice" id="age">10 歲</span></div></div>
+<p class="note">電影中他們在星球上大約待了 3 小時多，回來時太空船上的同伴已經等了 23 年。墨菲 10 歲是本頁為了好算而設定的。</p>
+</div>
+<div class="fig" style="min-height:360px"><svg id="miller" viewBox="0 0 400 360"></svg></div>
+</div>
+</section>
+
+<!-- 7 黑洞 -->
+<section class="page" data-t="黑洞">
+<div class="grid">
+<div class="fig" style="min-height:360px"><canvas id="cvBH"></canvas></div>
+<div>
+<span class="tag">任務 6・靠近黑洞</span>
+<h2>黑洞：連光都逃不出來</h2>
+<p>黑洞是質量超級大、又擠得超級小的天體。它把床單凹成一個<b>無底洞</b>。</p>
+<p>黑洞周圍有一條看不見的界線，叫做<b>事件視界</b>。一旦越過，就算用光速也逃不出來，所以黑洞看起來是黑的。電影裡那圈發光的環，是被吸過去、轉得很快又很燙的氣體。</p>
+<label for="dist">太空船離黑洞的距離</label>
+<input type="range" id="dist" min="0" max="100" value="80">
+<div class="card" id="bhMsg"></div>
+<p class="note">2019 年，科學家第一次拍到真正黑洞的照片，跟電影畫的樣子很像！</p>
+</div>
+</div>
+</section>
+
+<!-- 8 蟲洞 -->
+<section class="page" data-t="蟲洞">
+<div class="grid">
+<div>
+<span class="tag">任務 7・摺紙魔術</span>
+<h2>蟲洞：宇宙的捷徑</h2>
+<p>電影裡，太空船穿過土星旁邊的<b>蟲洞</b>，一下子就到了另一個遙遠的星系。</p>
+<p>拿一張紙，在兩端各畫一個點 A 和 B。沿著紙走過去很遠；但如果把紙<b>摺起來</b>，再用鉛筆戳一個洞穿過去，A 到 B 就變得超近！蟲洞就像這個「戳過去的洞」。</p>
+<div class="row"><button class="solid" id="fold">把紙摺起來</button><button id="unfold">攤平</button></div>
+<div class="card" id="foldMsg">現在：A 到 B 要走很遠很遠。</div>
+<div class="think">小提醒：蟲洞在相對論的數學裡「可能存在」，但到現在還沒有人真的找到過喔。</div>
+</div>
+<div class="fig" style="min-height:340px"><svg id="worm" viewBox="0 0 400 340"></svg></div>
+</div>
+</section>
+
+<!-- 9 GPS -->
+<section class="page" data-t="GPS">
+<div class="grid">
+<div>
+<span class="tag">任務 8・生活中的相對論</span>
+<h2>手機導航，也要用到相對論！</h2>
+<p>爸爸媽媽開車用的 GPS 導航，是靠天上的衛星時鐘來算出我們在哪裡。</p>
+<p>衛星飛得很快（時鐘變慢一點），但離地球比較遠、重力比較弱（時鐘變快比較多）。加起來，衛星的時鐘每天會比地上<b>快大約 38 微秒</b>（一百萬分之 38 秒）。</p>
+<p>聽起來很少？可是如果工程師不修正，地圖上的位置每天會偏差大約 <b>10 公里</b>！</p>
+<label for="days">不修正的話，過了 <b id="daysT">1 天</b></label>
+<input type="range" id="days" min="0" max="7" step="1" value="1">
+<div class="card">導航可能偏差約 <span class="big" id="err">10 公里</span><br><span class="note" id="errEx"></span></div>
+</div>
+<div class="fig" style="min-height:340px"><svg id="gps" viewBox="0 0 400 340"></svg></div>
+</div>
+</section>
+
+<!-- 10 測驗 -->
+<section class="page" data-t="測驗">
+<style>.q{margin:14px 0}.q .row button{border-color:var(--line)}.q button.ok{background:#2e8b57;border-color:#2e8b57}.q button.no{background:#8b2e44;border-color:#8b2e44}</style>
+<span class="tag">任務 9・小測驗</span>
+<h2>挑戰時間！你答對幾題？</h2>
+<div id="quiz"></div>
+<div class="card" id="score">已答對 0 / 5 題</div>
+</section>
+
+<!-- 11 結業 -->
+<section class="page" data-t="完成">
+<div class="grid">
+<div>
+<span class="tag">任務完成 🎉</span>
+<h2>恭喜你，成為小小相對論太空人！</h2>
+<div class="card">
+<p>⏱️ 時間不是每個人都一樣快。</p>
+<p>🏃 跑得越接近光速，時間越慢。</p>
+<p>🌑 重力越強（像黑洞旁邊），時間越慢。</p>
+<p>🕳️ 蟲洞是相對論預測可能存在的「宇宙捷徑」。</p>
+<p>📱 GPS 導航每天都在用相對論修正時間。</p>
+</div>
+<div class="think"><b>看完電影後，和家人聊聊：</b><br>1. 如果你是庫柏，會為了救人類離開家人那麼久嗎？<br>2. 電影裡哪些是真的科學，哪些是想像出來的？<br>3. 你最想問愛因斯坦什麼問題？</div>
+<button onclick="go(0)">回到第一頁</button>
+</div>
+<div class="fig"><svg id="bh1" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"></svg></div>
+</div>
+</section>
+</main>
+
+<nav class="nav"><button id="prev">← 上一頁</button><span id="pg">1 / 11</span><button class="solid" id="next">下一頁 →</button></nav>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.page')],N=pages.length;let cur=0;const seen=new Set();
+const dots=document.getElementById('dots');
+dots.innerHTML=pages.map((p,i)=>`<i title="${p.dataset.t}" data-i="${i}"></i>`).join('');
+dots.onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+window.go=i=>{cur=Math.max(0,Math.min(N-1,i));seen.add(cur);pages.forEach((p,k)=>p.classList.toggle('on',k===cur));
+ [...dots.children].forEach((d,k)=>{d.className=k===cur?'on':seen.has(k)?'done':''});
+ document.getElementById('pg').textContent=`${cur+1} / ${N}`;
+ document.getElementById('prev').disabled=cur===0;const nx=document.getElementById('next');nx.style.visibility=cur===N-1?'hidden':'visible';
+ if(location.hash!=='#p'+(cur+1))history.replaceState(null,'','#p'+(cur+1));window.scrollTo(0,0);requestAnimationFrame(sizeAll)};
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+/* 共用畫布 */
+const cvs={};function cv(id){const c=document.getElementById(id);cvs[id]=c;return c}
+function sizeAll(){for(const k in cvs){const c=cvs[k],r=c.getBoundingClientRect();if(!r.width)continue;const d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)){c.width=r.width*d;c.height=r.height*d}c.getContext('2d').setTransform(d,0,0,d,0,0)}}
+addEventListener('resize',sizeAll);
+const W=c=>c.width/(devicePixelRatio||1),H=c=>c.height/(devicePixelRatio||1);
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.4+.3]);
+function sky(x,c){x.fillStyle='#070b1c';x.fillRect(0,0,W(c),H(c));x.fillStyle='#c9d3ff';for(const s of stars){x.globalAlpha=.6;x.fillRect(s[0]*W(c),s[1]*H(c),s[2],s[2])}x.globalAlpha=1}
+
+/* 封面黑洞 SVG */
+function bhSVG(id){document.getElementById(id).innerHTML=`<defs><radialGradient id="g${id}" cx=".5" cy=".5" r=".5"><stop offset=".35" stop-color="#000"/><stop offset=".42" stop-color="#ffefc0"/><stop offset=".55" stop-color="#ffb347"/><stop offset=".8" stop-color="#ff6f2a" stop-opacity=".3"/><stop offset="1" stop-color="#ff6f2a" stop-opacity="0"/></radialGradient></defs>
+${stars.map(s=>`<circle cx="${s[0]*400}" cy="${s[1]*380}" r="${s[2]*.8}" fill="#c9d3ff" opacity=".7"/>`).join('')}
+<circle cx="200" cy="190" r="150" fill="url(#g${id})"/>
+<g style="transform-origin:200px 190px;animation:spin 14s linear infinite"><ellipse cx="200" cy="190" rx="175" ry="26" fill="none" stroke="#ffcf7a" stroke-width="14" opacity=".85"/><ellipse cx="200" cy="190" rx="150" ry="18" fill="none" stroke="#fff3d0" stroke-width="5" opacity=".7"/></g>
+<circle cx="200" cy="190" r="56" fill="#000"/><path d="M146 190a54 54 0 0 1 108 0" fill="none" stroke="#ffcf7a" stroke-width="4" opacity=".6"/>`}
+bhSVG('bh0');bhSVG('bh1');
+const st=document.createElement('style');st.textContent='@keyframes spin{to{transform:rotate(360deg)}}';document.head.appendChild(st);
+
+/* 任務1 時鐘與猜題 */
+let ta=0;setInterval(()=>{ta+=6;document.getElementById('hA').setAttribute('transform',`rotate(${ta})`);document.getElementById('hB').setAttribute('transform',`rotate(${ta*.4})`)},200);
+window.guess=k=>{const a=document.getElementById('gAns');a.hidden=false;a.innerHTML=k===0?'✅ 答對了！去旅行的那個人時間走得比較慢，回來時反而比較年輕。這就是有名的「雙胞胎實驗」。':'🤔 再想想看！答案是：<b>留在地球的比較老</b>。去旅行的那個人時間走得比較慢，回來時反而比較年輕。'};
+
+/* 任務2 光繞地球 */
+const cL=cv('cvLight');let lap={t:-1,v:7.5,dur:1000};
+document.getElementById('fire').onclick=()=>{lap={t:performance.now(),v:7.5,dur:1000};document.getElementById('lapNote').textContent='光 1 秒鐘就繞了地球 7 圈半！'};
+document.getElementById('fireCar').onclick=()=>{lap={t:performance.now(),v:0.3/40000*1,dur:1000};document.getElementById('lapNote').textContent='高鐵時速約 300 公里，1 秒只跑大約 83 公尺，連地球的萬分之一圈都不到。'};
+function drawLight(now){const x=cL.getContext('2d'),w=W(cL),h=H(cL);sky(x,cL);const cx=w/2,cy=h/2,R=Math.min(w,h)*.28;
+ const g=x.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);g.addColorStop(0,'#7fd0ff');g.addColorStop(1,'#1f5fa8');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ let n=0;if(lap.t>0){const p=Math.min(1,(now-lap.t)/lap.dur);n=lap.v*p;const a=n*Math.PI*2-Math.PI/2,r=R+22;
+  x.strokeStyle='#ffcf7a';x.lineWidth=4;x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,a);x.stroke();x.globalAlpha=1;
+  x.fillStyle='#fff3c0';x.shadowColor='#ffb347';x.shadowBlur=20;x.beginPath();x.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),8,0,7);x.fill();x.shadowBlur=0}
+ document.getElementById('laps').textContent=n<.01&&n>0?'0.000002':n.toFixed(1)}
+
+/* 任務3 光鐘 */
+const cC=cv('cvClock'),spd=document.getElementById('spd');let tE=0,tS=0,last=0;
+function gam(){const v=spd.value/100;return 1/Math.sqrt(1-v*v)}
+function upSpd(){const g=gam();document.getElementById('spdT').textContent=spd.value+'%';const d=365/g;
+ document.getElementById('shipT').textContent=d>=360?'約 1 年':d>=30?`約 ${Math.round(d/30.4)} 個月`:`約 ${Math.max(1,Math.round(d))} 天`;tE=tS=0}
+spd.oninput=upSpd;upSpd();
+function mirror(x,cx,y,len){x.fillStyle='#dfe6ff';x.fillRect(cx-len/2,y,len,5)}
+function dot(x,px,py,col){x.fillStyle=col;x.shadowColor=col;x.shadowBlur=16;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.shadowBlur=0}
+function drawClock(now){const dt=Math.min(50,now-(last||now));last=now;const v=spd.value/100,g=gam(),bg=v*g;
+ /* 兩個光點速度相同：左邊每走一段直線花 700ms；右邊斜線長 g 倍，所以花 700*g ms */
+ tE+=dt/700;tS+=dt/700/g;
+ const x=cC.getContext('2d'),w=W(cC),h=H(cC);sky(x,cC);const band=h/2,mx=w/2;
+ const L=Math.min(band*.55,bg>0?w*.44/bg:1e9),amp=L*bg,ml=Math.min(90,w*.22);
+ x.textAlign='left';x.font='bold 15px "Noto Sans TC"';
+ /* 上：地球上的光鐘 */
+ let cy=band*.58,top=cy-L/2,bot=cy+L/2;
+ x.fillStyle='#aab4dc';x.fillText('地球上的光鐘（靜止）',14,24);x.fillStyle='#6fd3ff';x.fillText(Math.floor(tE/2)+' 下',14,46);
+ mirror(x,mx,top-5,ml);mirror(x,mx,bot,ml);
+ x.strokeStyle='#6fd3ff';x.globalAlpha=.35;x.lineWidth=2;x.beginPath();x.moveTo(mx,top);x.lineTo(mx,bot);x.stroke();x.globalAlpha=1;
+ let p=tE%2;dot(x,mx,p<1?bot-L*p:top+L*(p-1),'#6fd3ff');
+ x.strokeStyle='#2a3566';x.lineWidth=1;x.beginPath();x.moveTo(0,band);x.lineTo(w,band);x.stroke();
+ /* 下：從地球看，飛行中的太空船光鐘 */
+ cy=band+band*.58;top=cy-L/2;bot=cy+L/2;
+ x.fillStyle='#aab4dc';x.fillText('從地球看：飛行中太空船的光鐘 →',14,band+24);x.fillStyle='#ffb347';x.fillText(Math.floor(tS/2)+' 下',14,band+46);
+ if(amp>1){x.globalAlpha=.3;mirror(x,mx-amp,top-5,ml);mirror(x,mx+amp,top-5,ml);mirror(x,mx,bot,ml);x.globalAlpha=1}
+ mirror(x,mx,top-5,ml);mirror(x,mx-amp,bot,ml);mirror(x,mx+amp,bot,ml);
+ x.strokeStyle='#ffb347';x.globalAlpha=.45;x.lineWidth=2;x.beginPath();x.moveTo(mx-amp,bot);x.lineTo(mx,top);x.lineTo(mx+amp,bot);x.stroke();x.globalAlpha=1;
+ p=tS%2;const q=p<1?p:p-1,px=p<1?mx-amp+amp*q:mx+amp*q,py=p<1?bot-L*q:top+L*q;dot(x,px,py,'#ffb347');
+ x.fillStyle='#eef2ff';x.font='14px "Noto Sans TC"';x.fillText(`光的速度一樣，但斜線是直線的 ${g.toFixed(2)} 倍長`,14,h-12)}
+
+/* 任務4 彈性床單 */
+const cS=cv('cvSheet'),mass=document.getElementById('mass'),mN=['羽毛','地球','太陽','黑洞'],mD=[0,.3,.6,1.3],mR=[.25,.6,.75,.88];
+let fA=0,fB=0;mass.oninput=()=>{document.getElementById('massT').textContent=mN[mass.value];fA=fB=0};
+function drawSheet(now,dt){const x=cS.getContext('2d'),w=W(cS),h=H(cS);sky(x,cS);const m=+mass.value,D=mD[m]*h*.45,cx=w/2,cy=h*.4,sc=Math.min(w,h)*.9;
+ const P=(u,v)=>{const r2=u*u+v*v,d=D*Math.exp(-r2*8);return[cx+u*sc*(1+v*.35),cy+v*sc*.38+d]};
+ x.strokeStyle='#4b5fb0';x.lineWidth=1.2;
+ for(let i=-10;i<=10;i++){x.beginPath();for(let j=-10;j<=10;j++){const[a,b]=P(i/20,j/20);j===-10?x.moveTo(a,b):x.lineTo(a,b)}x.stroke();x.beginPath();for(let j=-10;j<=10;j++){const[a,b]=P(j/20,i/20);j===-10?x.moveTo(a,b):x.lineTo(a,b)}x.stroke()}
+ const[bx,by]=P(0,0),br=[4,14,22,10][m];x.fillStyle=m===3?'#000':m===2?'#ffb347':m===1?'#3b8de0':'#ddd';if(m===3){x.strokeStyle='#ffcf7a';x.lineWidth=4;x.beginPath();x.ellipse(bx,by-br,br*2.4,br*.6,0,0,7);x.stroke()}x.beginPath();x.arc(bx,by-br,br,0,7);x.fill();
+ const near=1-[0,.15,.4,.75][m];fA+=dt/1000;fB+=dt/1000*near;
+ const clk=(px,py,t,col)=>{x.strokeStyle=col;x.lineWidth=3;x.fillStyle='#141b38';x.beginPath();x.arc(px,py,18,0,7);x.fill();x.stroke();const a=t*Math.PI*2/6-Math.PI/2;x.beginPath();x.moveTo(px,py);x.lineTo(px+13*Math.cos(a),py+13*Math.sin(a));x.stroke()};
+ const[ax,ay]=P(-.42,-.3),[nx,ny]=P(.12,0);clk(ax,ay-26,fA,'#6fd3ff');clk(nx+18,ny-30,fB,'#ffb347');
+ document.getElementById('cFar').textContent=Math.floor(fA);document.getElementById('cNear').textContent=Math.floor(fB)}
+
+/* 任務5 米勒星球 */
+const hrs=document.getElementById('hrs');
+function upMiller(){const hv=+hrs.value,y=hv*7,a=Math.round(10+y);document.getElementById('hrsT').textContent=(hv%1?hv.toFixed(2).replace(/0$/,''):hv)+' 小時';document.getElementById('yrs').textContent=(y%1?y.toFixed(1):y)+' 年';document.getElementById('age').textContent=a+' 歲';
+ const s=Math.min(1.5,.75+a/80),hair=a>=50?'#bbb':'#5a3b22';
+ document.getElementById('miller').innerHTML=`<rect width="400" height="360" fill="#070b1c"/>
+ <circle cx="95" cy="250" r="70" fill="#2a6d8f"/><path d="M25 250q35-14 70 0t70 0" stroke="#7fd6ff" stroke-width="8" fill="none" opacity=".7"/><path d="M30 275q40-12 75 0t62-2" stroke="#7fd6ff" stroke-width="6" fill="none" opacity=".5"/>
+ <text x="95" y="345" fill="#aab4dc" font-size="15" text-anchor="middle">米勒星球（整片淺海）</text>
+ <text x="95" y="60" fill="#ffb347" font-size="30" font-weight="900" text-anchor="middle">${hrs.value} 時</text>
+ <g transform="translate(290 250) scale(${s})"><circle cy="-62" r="20" fill="#f2c9a0"/><path d="M-20 -66q20-26 40 0" fill="${hair}"/><rect x="-18" y="-40" width="36" height="50" rx="12" fill="#ff6f91"/><rect x="-14" y="10" width="10" height="34" fill="#3d4a80"/><rect x="4" y="10" width="10" height="34" fill="#3d4a80"/></g>
+ <text x="290" y="345" fill="#aab4dc" font-size="15" text-anchor="middle">地球上的女兒</text>
+ <text x="290" y="60" fill="#6fd3ff" font-size="30" font-weight="900" text-anchor="middle">${a} 歲</text>`}
+hrs.oninput=upMiller;upMiller();
+
+/* 任務6 黑洞距離 */
+const cB=cv('cvBH'),dist=document.getElementById('dist');
+function upBH(){const d=+dist.value,m=document.getElementById('bhMsg');
+ m.innerHTML=d>60?'🟢 <b>很遠</b>：時間正常，安全！':d>30?'🟡 <b>靠近了</b>：重力變強，太空船的時間開始變慢。':d>12?'🟠 <b>非常近</b>：時間慢到超誇張，就像米勒星球！引擎要全開才逃得掉。':'🔴 <b>越過事件視界</b>：再也回不來了，連光都逃不出去！'}
+dist.oninput=upBH;upBH();
+function drawBH(now){const x=cB.getContext('2d'),w=W(cB),h=H(cB);sky(x,cB);const cx=w*.5,cy=h*.5,R=Math.min(w,h)*.14,t=now/1000;
+ const g=x.createRadialGradient(cx,cy,R,cx,cy,R*3.2);g.addColorStop(0,'#ffefc0');g.addColorStop(.25,'#ffb347');g.addColorStop(1,'rgba(255,111,42,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*3.2,0,7);x.fill();
+ x.save();x.translate(cx,cy);x.scale(1,.2);x.strokeStyle='#ffcf7a';for(let i=0;i<3;i++){x.lineWidth=10-i*3;x.globalAlpha=.8-i*.2;x.beginPath();x.arc(0,0,R*(2.2+i*.4),0,7);x.stroke()}x.restore();x.globalAlpha=1;
+ x.fillStyle='#000';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ x.setLineDash([6,6]);x.strokeStyle='#ff6f91';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R*1.35,0,7);x.stroke();x.setLineDash([]);
+ x.fillStyle='#ff6f91';x.font='bold 13px "Noto Sans TC"';x.textAlign='center';x.fillText('事件視界',cx,cy-R*1.35-8);
+ const d=+dist.value,r=R*1.0+(Math.min(w,h)*.46-R)*d/100,a=-.6+Math.sin(t*.5)*.05,sx=cx+r*Math.cos(a),sy=cy+r*Math.sin(a),s=d<12?.4+d/30:1;
+ x.save();x.translate(sx,sy);x.rotate(a+Math.PI);x.scale(s,s);x.fillStyle='#dfe6ff';x.beginPath();x.moveTo(-18,-7);x.lineTo(14,0);x.lineTo(-18,7);x.fill();x.fillStyle='#6fd3ff';x.beginPath();x.arc(2,0,3,0,7);x.fill();x.restore()}
+
+/* 任務7 蟲洞 */
+let fold=0,foldT=0;const wm=document.getElementById('worm');
+document.getElementById('fold').onclick=()=>{foldT=1};document.getElementById('unfold').onclick=()=>{foldT=0};
+function drawWorm(){fold+=(foldT-fold)*.06;const f=fold;
+ const flat=`<g opacity="${1-f}"><rect x="40" y="150" width="320" height="40" rx="4" fill="#dfe6ff"/><path d="M60 170 L340 170" stroke="#6fd3ff" stroke-width="4" stroke-dasharray="8 6"/><circle cx="60" cy="170" r="12" fill="#ff6f91"/><text x="60" y="175" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">A</text><circle cx="340" cy="170" r="12" fill="#6fd3ff"/><text x="340" y="175" fill="#0a0f24" font-size="14" font-weight="900" text-anchor="middle">B</text></g>`;
+ const folded=`<g opacity="${f}"><path d="M40 260 L280 260 A80 80 0 0 0 280 100 L40 100" fill="none" stroke="#dfe6ff" stroke-width="40"/><path d="M60 245 L60 115" stroke="#ffb347" stroke-width="6" stroke-dasharray="6 6"/><text x="90" y="185" fill="#ffb347" font-size="15" font-weight="700">捷徑！</text><circle cx="60" cy="260" r="12" fill="#ff6f91"/><text x="60" y="265" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">A</text><circle cx="60" cy="100" r="12" fill="#6fd3ff"/><text x="60" y="105" fill="#0a0f24" font-size="14" font-weight="900" text-anchor="middle">B</text></g>`;
+ wm.innerHTML=`<rect width="400" height="340" fill="#070b1c"/>${flat}${folded}`;
+ document.getElementById('foldMsg').textContent=f>.95?'摺好了！從 A 直接穿洞到 B，超近的捷徑——這就是蟲洞的想法。':f<.05?'現在：A 到 B 要沿著紙走很遠很遠。':'摺紙中……'}
+
+/* 任務8 GPS */
+const days=document.getElementById('days');
+function upGPS(){const d=+days.value,km=d*10.6;document.getElementById('daysT').textContent=d+' 天';document.getElementById('err').textContent=d?`${Math.round(km)} 公里`:'0 公里';
+ document.getElementById('errEx').textContent=d===0?'剛校正好，位置很準。':km<15?'大概是從家裡到隔壁鄉鎮的距離。':km<40?'差不多從新竹市區到竹北再遠一點。':'可能差到另一個縣市去了！';
+ const off=Math.min(150,d*20);
+ document.getElementById('gps').innerHTML=`<rect width="400" height="340" fill="#070b1c"/>
+ <path d="M0 340 Q200 230 400 340Z" fill="#1f5fa8"/><path d="M60 330 Q200 255 340 330" stroke="#4fb36a" stroke-width="14" fill="none" opacity=".7"/>
+ ${[80,200,320].map((sx,i)=>`<g transform="translate(${sx} ${60+i%2*20})"><rect x="-10" y="-8" width="20" height="16" fill="#dfe6ff"/><rect x="-36" y="-5" width="22" height="10" fill="#6fd3ff"/><rect x="14" y="-5" width="22" height="10" fill="#6fd3ff"/><line x1="0" y1="10" x2="${200-sx}" y2="${220-60-i%2*20}" stroke="#ffb347" stroke-dasharray="4 6" opacity=".6"/></g>`).join('')}
+ <circle cx="200" cy="270" r="9" fill="#6fd3ff"/><text x="200" y="300" fill="#aab4dc" font-size="13" text-anchor="middle">你真正的位置</text>
+ ${d?`<g transform="translate(${200+off*.9} ${265-off*.25})"><path d="M0 0c-12-14-12-30 0-30s12 16 0 30z" fill="#ff6f91"/><circle cy="-20" r="5" fill="#fff"/></g><text x="${Math.min(360,200+off*.9)}" y="${290-off*.25}" fill="#ff6f91" font-size="13" text-anchor="middle">導航以為的位置</text>`:''}`}
+days.oninput=upGPS;upGPS();
+
+/* 任務9 測驗 */
+const Q=[
+ ['光一秒鐘大約可以繞地球幾圈？',['1 圈','7 圈半','100 圈'],1,'光一秒約跑 30 萬公里，大約繞地球 7 圈半。'],
+ ['太空船越接近光速，船上的時間會怎樣？',['變快','變慢','不變'],1,'速度越接近光速，時間走得越慢。'],
+ ['米勒星球上待 1 小時，地球過了多久？',['1 天','1 年','7 年'],2,'因為旁邊的黑洞重力超強，時間被拉慢了。'],
+ ['越過黑洞的「事件視界」會怎樣？',['可以加速逃出來','連光都逃不出來','會被彈回去'],1,'事件視界就是「回不來」的界線。'],
+ ['生活中哪一樣東西需要用相對論修正？',['GPS 衛星導航','電風扇','鉛筆盒'],0,'GPS 衛星的時鐘每天要修正約 38 微秒。']];
+let right=0;const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((q,i)=>`<div class="card q" data-q="${i}"><p><b>${i+1}.</b> ${q[0]}</p><div class="row">${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><p class="note ex" hidden></p></div>`).join('');
+qz.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;const q=Q[c.dataset.q],k=+b.dataset.k;
+ c.querySelectorAll('button')[q[2]].classList.add('ok');if(k!==q[2])b.classList.add('no');else right++;
+ const ex=c.querySelector('.ex');ex.hidden=false;ex.textContent=(k===q[2]?'✅ 答對了！':'❌ 差一點！')+q[3];
+ document.getElementById('score').textContent=`已答對 ${right} / ${Q.length} 題`+(qz.querySelectorAll('[data-done]').length===Q.length?(right===Q.length?'　🏆 全對！你是相對論小博士！':'　繼續加油，可以回前面複習喔！'):'')};
+
+/* 動畫迴圈：只畫目前這一頁 */
+let lt=0;function loop(now){const dt=Math.min(50,now-(lt||now));lt=now;const id=pages[cur].querySelector('canvas,svg#worm')?.id;
+ if(id==='cvLight')drawLight(now);else if(id==='cvClock')drawClock(now);else if(id==='cvSheet')drawSheet(now,dt);else if(id==='cvBH')drawBH(now);else if(id==='worm')drawWorm();requestAnimationFrame(loop)}
+const h=parseInt((location.hash.match(/^#p(\d+)$/)||[])[1]);go(h?h-1:0);requestAnimationFrame(loop);
+document.fonts&&document.fonts.ready.then(sizeAll);
+}
+</script>
+
+<!-- ===== NoUploadWeb：說明區（給使用者看，也讓搜尋引擎看得懂這個網頁在做什麼） ===== -->
+<div class="nuwx" id="nuwx">
+  <article class="nuwx-info">
+    <section>
+      <h2>星際效應學相對論怎麼用</h2>
+      <ol>
+        <li>按「開始任務」，用下方的「上一頁／下一頁」一關一關往下走，也可以點右上角的小圓點跳關。</li>
+        <li>每一關都有會動的實驗：發射光繞地球、拉動太空船速度、放上不同重量的星球、靠近黑洞、把紙摺成蟲洞。</li>
+        <li>在米勒星球那一關拉動滑桿，看看在黑洞旁待越久，地球上的女兒會變成幾歲。</li>
+        <li>最後挑戰 5 題小測驗，看看自己答對幾題。</li>
+      </ol>
+    </section>
+    <section class="nuwx-faq">
+      <h2>常見問題</h2>
+      <h3>適合幾歲？</h3>
+      <p>國小高年級到國中最適合，大人陪孩子看完電影後一起玩也很好。</p>
+      <h3>頁面裡有電影的畫面嗎？</h3>
+      <p>沒有。所有圖都是用程式畫出來的示意動畫，只借用電影裡的情節來講解科學。</p>
+      <h3>裡面的數字都是真的嗎？</h3>
+      <p>光速、GPS 每天約 38 微秒的修正等是真實數據；彈性床單裡時鐘變慢的幅度有刻意誇大，方便看出差別，頁面上都有註明。</p>
+      <h3>會記錄作答嗎？</h3>
+      <p>不會。所有操作都只在你的瀏覽器裡進行，不會上傳。</p>
+      <h3>沒有網路可以用嗎？</h3>
+      <p>可以。打開過一次之後，沒有網路也能使用。</p>
+    </section>
+  </article>
+
+  <!--
+    ===== 廣告空位 =====
+    之後若要放廣告，把廣告程式碼放進下面這個 div 裡。
+    ・刻意放在頁面最下方，遠離操作按鈕，避免誤觸。
+    ・現在是空的，不會顯示（.nuwx-ad:empty 隱藏）。
+    ・放廣告後建議幫它設定 min-height，避免載入時畫面跳動。
+    ・sw.js 不會攔截或快取廣告網域，不用改 sw.js。
+  -->
+  <div class="nuwx-ad" id="adSlot"></div>
+
+  <!-- ===== 頁尾：加到主畫面說明（不會自動跳出安裝提示） ===== -->
+  <footer class="nuwx-foot">
+    <h2>加到手機主畫面</h2>
+    <p><strong>iPhone / iPad：</strong>用 Safari 開啟本頁 → 點「分享」按鈕 → 選「加入主畫面」。</p>
+    <p><strong>Android：</strong>用 Chrome 開啟本頁 → 點右上角選單「⋮」→ 選「安裝應用程式」或「加到主畫面」。</p>
+    <p><strong>電腦：</strong>用 Chrome 或 Edge 開啟本頁 → 網址列右邊的「安裝」圖示。</p>
+    <button type="button" class="nuwx-install" id="nuwxInstall" hidden>安裝到主畫面</button>
+    <p>加到主畫面後，點圖示就能像 App 一樣全螢幕開啟，沒網路也能用。</p>
+  </footer>
+<!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
+<div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
+</div>
+<script src="/shared/nuw.js" defer></script>
+<script>
+/* NoUploadWeb：安裝按鈕只放在頁尾，不主動跳出；註冊 Service Worker（離線可用） */
+(function () {
+  var deferred = null, btn = document.getElementById('nuwxInstall');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (btn) btn.hidden = false; });
+  if (btn) btn.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+})();
+</script>
+</body>
+</html>
